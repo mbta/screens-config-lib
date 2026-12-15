@@ -16,6 +16,9 @@ defmodule ScreensConfig.LineMap do
 
   use ScreensConfig.Struct
 
+  defp value_from_json("direction_id", direction_id) when direction_id in ["0", "1"],
+    do: String.to_integer(direction_id)
+
   defp value_from_json(_, value), do: value
 
   defp value_to_json(_, value), do: value

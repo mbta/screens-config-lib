@@ -18,6 +18,9 @@ defmodule ScreensConfig.Departures.Params do
 
   defp value_from_json("direction_id", "both"), do: :both
 
+  defp value_from_json("direction_id", direction_id) when direction_id in ["0", "1"],
+    do: String.to_integer(direction_id)
+
   defp value_from_json("mode", mode) when is_binary(mode) do
     ScreensConfig.Departures.Mode.from_json(mode)
   end
