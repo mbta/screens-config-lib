@@ -8,6 +8,7 @@ defmodule ScreensConfig.FreeTextLine do
           text: list(FreeText.t())
         }
 
+  @type custom_pill :: %{color: String.t(), text: String.t()}
   @type icon ::
           :warning
           | :x
@@ -25,6 +26,7 @@ defmodule ScreensConfig.FreeTextLine do
           | :green_d
           | :green_e
           | pos_integer()
+          | custom_pill()
           | nil
 
   @derive Jason.Encoder
