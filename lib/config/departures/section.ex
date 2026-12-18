@@ -10,7 +10,7 @@ defmodule ScreensConfig.Departures.Section do
   alias ScreensConfig.Departures.{Filters, Header, Layout, Params}
 
   @type t :: %__MODULE__{
-          params: Params.t() | nil,
+          params: Params.t(),
           filters: Filters.t(),
           header: Header.t(),
           layout: Layout.t(),
@@ -29,14 +29,10 @@ defmodule ScreensConfig.Departures.Section do
   use ScreensConfig.Struct,
     children: [params: Params, header: Header, filters: Filters, layout: Layout]
 
-  # Migrate from format where `params` was nested under a `query` field
-  defp migrate_json(%{"query" => %{"params" => params}} = json),
-    do: Map.put(json, "params", params)
-
-  defp migrate_json(%{"query" => nil} = json), do: Map.put(json, "params", nil)
-
   defp migrate_json(other), do: other
 
+  # TODO(dept_grouping): remove these values once grouping_type has been
+  # removed from the rest of the codebase
   defp value_from_json("grouping_type", "time"), do: :time
   defp value_from_json("grouping_type", "destination"), do: :destination
 
